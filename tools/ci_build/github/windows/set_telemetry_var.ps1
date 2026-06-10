@@ -6,6 +6,7 @@ if (-not [string]::IsNullOrEmpty( $Env:TELEMETRYGUID) -and $Env:TELEMETRYGUID.St
     # The value of the env variable must have quotes, because we do not add the quotes here.
     $fileContent = "#define TraceLoggingOptionMicrosoftTelemetry() \
       TraceLoggingOptionGroup("+$Env:TELEMETRYGUID.substring(1, $length-2)+")"
+    Write-Host $fileContent
     New-Item -Path "include\onnxruntime\core\platform\windows\TraceLoggingConfigPrivate.h" -ItemType "file" -Value "$fileContent" -Force
     Write-Host "##vso[task.setvariable variable=TelemetryOption]--use_telemetry"
     Write-Host "Telemetry is enabled."
